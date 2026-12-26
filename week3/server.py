@@ -17,12 +17,18 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/health":
             status = 200
             data = {"status": "ok"}
+        elif self.path == "/version":
+            status = 200
+            data = {"version": VERSION}
+        elif self.path == "/about":
+            status = 200
+            data = {"name": "Ten cua ban", "started": "2026-12-16"}
         else:
             status = 404
             data = {"error": "Not found", "path": self.path}
 
         body = json.dumps(data)
-        self.send_response(200)
+        self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
         self.wfile.write(body.encode())
